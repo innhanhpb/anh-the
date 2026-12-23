@@ -1,0 +1,116 @@
+<!doctype html>
+<!-- © 2026 Bản quyền thuộc về HKD In Nhanh Long Phước. -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="HKD In Nhanh Long Phước">
+<meta name="copyright" content="© 2026 Bản quyền thuộc về HKD In Nhanh Long Phước">
+<title>Chụp ảnh thẻ online – INNHANH PB</title>
+<link rel="stylesheet" href="css/app.css?v=02b58f0f">
+</head>
+<body>
+<header class="dau">
+<div class="thuong-hieu">
+<div id="logo" class="logo" aria-hidden="true">IN</div>
+<div><div id="ten-tiem" class="ten-tiem"></div><h1>Ảnh thẻ online</h1><p class="khau-hieu">Tự chỉnh ảnh trên điện thoại, chuyển khoản là tiệm in ngay</p></div>
+</div>
+<div id="tiem-dong" class="the-tiem"></div>
+</header>
+<main>
+<section class="o ca-hang">
+<h2>1. Chọn ảnh</h2>
+<input type="file" id="tep" accept="image/*">
+<ul class="meo-anh">
+<li class="nen"><span class="bieu">🙂</span><b>Nhìn thẳng</b><small>Thấy rõ 2 tai và vai</small></li>
+<li class="nen"><span class="bieu">💡</span><b>Đủ sáng</b><small>Đứng trước tường trơn, sáng màu</small></li>
+<li class="khong"><span class="bieu">🕶️</span><b>Không kính, không mũ</b><small>Không che tóc, trán</small></li>
+<li class="luu-y"><span class="bieu">👕</span><b>Muốn ghép áo?</b><small>Mặc áo <u>cổ trống</u> (thun cổ tròn). Không mặc áo có cổ</small></li>
+</ul>
+</section>
+<section class="o ca-hang chinh-anh dang-chinh" id="buoc-chinh">
+<h2>2. Chỉnh ảnh</h2>
+<div class="ban-chinh">
+<div class="khung-chinh">
+<canvas id="khung-chinh" class="khung" aria-label="Khung chỉnh ảnh"></canvas>
+<input type="range" id="phong" min="1" max="6" step="0.01" value="1" aria-label="Phóng to">
+<p class="nho">Kéo ảnh để đỉnh tóc chạm vạch trên, cằm chạm vạch dưới. Chụm hai ngón hoặc lăn chuột để phóng.</p>
+<p id="canh-bao" class="canh-bao" role="status"></p>
+</div>
+<div class="cong-cu">
+<fieldset><legend>Màu nền</legend><div id="chon-nen" class="mau-nen"></div></fieldset>
+<p id="tt-nen" class="nho" role="status"></p>
+<div id="nen-loi" class="nen-loi" hidden>
+<button type="button" id="thu-lai-nen">Thử tách nền lại</button>
+<label><input type="checkbox" id="giu-nen-goc"> Tôi đồng ý in với nền gốc của ảnh (không đổi màu nền)</label>
+</div>
+<label>Ghép áo <select id="chon-ao"></select></label>
+<div id="chinh-ao" hidden>
+<label>Áo lên / xuống <input type="range" id="ao-y" min="-50" max="15" step="0.5" value="0"></label>
+<label>Áo to / nhỏ <input type="range" id="ao-to" min="0.7" max="1.8" step="0.01" value="1"></label>
+<p class="nho">Còn lộ vai hai bên thì kéo "Áo to / nhỏ" sang phải cho áo che hết vai.</p>
+<p class="nho">Ảnh được in ngay sau khi trả tiền với áo như trên khung. Muốn chỉnh đẹp hơn, anh/chị liên hệ nhân viên kỹ thuật hình ảnh của tiệm.</p>
+</div>
+<label>Độ sáng <input type="range" id="sang" min="-50" max="50" value="0"></label>
+<label>Tương phản <input type="range" id="tuong-phan" min="-50" max="50" value="0"></label>
+<button type="button" id="tu-dong-sang">Tự chỉnh sáng</button>
+<button type="button" id="xong-chinh" class="chinh">Xong, xếp ảnh vào tờ A6</button>
+</div>
+</div>
+<div id="da-chinh" hidden>
+<div id="cac-co" class="cac-co"></div>
+<button type="button" id="sua-anh">Sửa lại ảnh</button>
+</div>
+</section>
+<section class="o ca-hang">
+<h2>3. Chọn bộ ảnh (1 bộ = 1 tờ A6)</h2>
+<div class="bo-a6">
+<div>
+<div class="hang3">
+<label>4x6 <select id="so-4x6"></select></label>
+<label>3x4 <select id="so-3x4"></select></label>
+<label>2x3 <select id="so-2x3"></select></label>
+</div>
+<p class="nho">Chọn 4x6 trước, rồi 3x4, rồi 2x3. Hoặc chọn nhanh:</p>
+<div id="goi-y" class="goi-y"></div>
+<p id="ten-bo" class="tong"></p>
+</div>
+<canvas id="xem-bo" class="a6" aria-label="Hình giả lập tờ A6"></canvas>
+</div>
+</section>
+<section class="o ca-hang">
+<h2>4. Thông tin</h2>
+<label>Số bộ <input type="number" id="so-bo" min="1" value="1"></label>
+<label>Họ tên <input id="ho-ten" autocomplete="name"></label>
+<label>Số điện thoại / Zalo <input id="sdt" inputmode="tel" autocomplete="tel"></label>
+<p id="tong" class="tong"></p>
+<p id="loi" class="loi" role="alert"></p>
+<button type="button" id="dat-in" class="chinh">In ảnh</button>
+</section>
+<section class="o ca-hang" id="buoc-xac-nhan" hidden>
+<h2>5. Xác nhận đặt in</h2>
+<canvas id="xem-to" class="a6" aria-label="Tờ A6 sẽ in"></canvas>
+<pre id="tom-tat" class="tom-tat"></pre>
+<label><input type="checkbox" id="dong-y"> Tôi đã xem kỹ ảnh và thông tin. Đơn sẽ được in ngay khi tiệm nhận đủ tiền.</label>
+<button type="button" id="xac-nhan" class="chinh" disabled>Xác nhận đặt in và thanh toán</button>
+<button type="button" id="sua-lai">Quay lại sửa (chưa tạo đơn)</button>
+</section>
+<section class="o ca-hang" id="buoc-qr" hidden>
+<h2>6. Quét mã để chuyển khoản</h2>
+<img id="qr" alt="Mã VietQR" width="300">
+<p>Số tiền: <b id="qr-so-tien"></b><br>Nội dung: <b id="qr-noi-dung"></b> (giữ nguyên nội dung này)</p>
+<p id="tt-don" class="tt-don" role="status"></p>
+<button type="button" id="in-luon" hidden>Không chờ, in luôn</button>
+<p id="nhan-anh" class="nho"></p>
+<details class="nho"><summary>Đã chuyển khoản nhưng chưa thấy báo in?</summary>
+<p id="ho-tro"></p></details>
+<button type="button" id="luu-anh">Lưu ảnh của tôi</button>
+</section>
+</main>
+<footer class="chan-trang">
+<p><b>© 2026 Bản quyền thuộc về HKD In Nhanh Long Phước</b></p>
+<p>Không sao chép, sửa lại hoặc dùng giao diện, mã nguồn và hình áo mẫu khi chưa được đồng ý.</p>
+</footer>
+<script type="module" src="js/app.js?v=564168ac"></script>
+</body>
+</html>
